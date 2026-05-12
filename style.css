@@ -1,0 +1,505 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&family=Pinyon+Script&display=swap');
+
+/* --- Design Tokens: Apology Palette --- */
+:root {
+    --bg-deep:       #1c1520;
+    --bg-mid:        #251a2b;
+    --rose:          #c0687a;
+    --rose-light:    #e8a0ad;
+    --rose-pale:     #f5dde1;
+    --lavender:      #b89ec4;
+    --lavender-pale: #e8dff0;
+    --gold:          #d4a96a;
+    --gold-pale:     #f5e6ce;
+    --cream:         #fdf6f0;
+    --text-main:     #ffffff;
+    --text-soft:     rgba(255,255,255,0.75);
+    --text-dark:     #2e1f28;
+    --envelope-body: #fdf0e8;
+    --envelope-flap: #f0ddd0;
+    --letter-paper:  #fefaf7;
+    --shadow-soft:   rgba(0,0,0,0.15);
+    --shadow-med:    rgba(0,0,0,0.28);
+    --shadow-deep:   rgba(0,0,0,0.5);
+}
+
+/* --- Reset & Base --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    background: radial-gradient(ellipse at 30% 20%, #2e1a2e 0%, #1c1520 40%, #110e18 100%);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* --- Falling Petals Background --- */
+.petals-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    background: var(--rose-light);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    top: -20px;
+}
+
+@keyframes petalFall {
+    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 0; }
+    5%   { opacity: 0.6; }
+    95%  { opacity: 0.3; }
+    100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+}
+
+/* --- Step System --- */
+.step {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    z-index: 1;
+}
+
+.step.active {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.step:not(.active) {
+    opacity: 0;
+    transform: scale(0.97);
+    pointer-events: none;
+}
+
+/* --- Action Button --- */
+.action-button {
+    padding: 12px 32px;
+    background: transparent;
+    color: var(--rose-light);
+    border: 1px solid var(--rose);
+    border-radius: 40px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.action-button:hover {
+    background: rgba(192, 104, 122, 0.15);
+    border-color: var(--rose-light);
+    color: var(--cream);
+    transform: translateY(-2px);
+}
+
+/* --- Step 1: Welcome --- */
+.welcome-card {
+    text-align: center;
+    padding: 50px 44px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 24px;
+    border: 1px solid rgba(192, 104, 122, 0.2);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    max-width: 480px;
+    animation: gentleRise 1.2s ease-out;
+}
+
+@keyframes gentleRise {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.rose-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+    animation: floatRose 4s ease-in-out infinite;
+}
+
+@keyframes floatRose {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%       { transform: translateY(-8px) rotate(5deg); }
+}
+
+.welcome-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 2.6rem;
+    color: var(--rose-pale);
+    margin-bottom: 16px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.welcome-message {
+    font-size: 1rem;
+    color: var(--text-soft);
+    margin-bottom: 32px;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+}
+
+/* --- Step 2: Envelope --- */
+.envelope-container {
+    text-align: center;
+    cursor: pointer;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.03); }
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 200px;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: var(--envelope-body);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px var(--shadow-med);
+}
+
+.envelope-flap {
+    position: absolute;
+    width: 100%; height: 100px;
+    background: var(--envelope-flap);
+    top: 0; left: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.envelope-front {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: var(--envelope-body);
+    top: 0; left: 0;
+    clip-path: polygon(0 100%, 100% 100%, 100% 50%, 50% 100%, 0 50%);
+    z-index: 1;
+}
+
+.envelope-seal {
+    position: absolute;
+    width: 36px; height: 36px;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2MwNjg3YSI+PHBhdGggZD0iTTEyIDYuMjc1Yy01LjUwMy01LjgyOC0xNC40NDUgMi41NDctNi40NDUgOS42NDcgNC44MjcgNC44MjcgOS4xMjcgMi40NTcgMTIgMi41MjEgMi44NzMtLjA2NCA3LjE3MyAyLjMwMyAxMi0yLjUyMSAxMi03LjA4IDcuNjA4LTExLjQ4NSAyLjc1NS0xMS43OTJjLTcuOTk5LTcuMzk5LTMuMzk1LTkuNzE0LTYuNDQ1LTkuNjQ3eiIvPjwvc3ZnPg==');
+    background-size: cover;
+    top: 82px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.envelope-container.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.click-instruction {
+    margin-top: 28px;
+    font-size: 1rem;
+    color: var(--rose-light);
+    letter-spacing: 1px;
+    animation: softPulse 2s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+    0%, 100% { opacity: 0.7; }
+    50%       { opacity: 1; }
+}
+
+/* --- Step 3: Letter --- */
+.letter-container {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s 0.4s ease, transform 0.7s 0.4s ease;
+    max-width: 90vw;
+}
+
+.letter-container.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter {
+    width: 420px;
+    max-width: 100%;
+    background: var(--letter-paper);
+    color: var(--text-dark);
+    padding: 36px 32px;
+    border-radius: 4px;
+    box-shadow:
+        0 2px 4px rgba(0,0,0,0.08),
+        0 12px 30px rgba(0,0,0,0.25),
+        inset 0 0 0 1px rgba(192,104,122,0.1);
+    line-height: 1.9;
+    position: relative;
+}
+
+.letter::before {
+    content: '';
+    position: absolute;
+    left: 54px; top: 0; bottom: 0;
+    width: 1px;
+    background: rgba(192, 104, 122, 0.2);
+}
+
+.letter-salutation {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--rose);
+    margin-bottom: 16px;
+}
+
+.letter p {
+    font-size: 1rem;
+    margin-bottom: 18px;
+    text-align: left;
+    color: #3a2a30;
+}
+
+/* --- Step 4: Apology Final Screen --- */
+.apology-container {
+    width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Soft glowing orbs in background */
+.soft-orbs-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.soft-orb {
+    position: absolute;
+    border-radius: 50%;
+    animation: orbDrift ease-in-out infinite;
+    filter: blur(60px);
+}
+
+@keyframes orbDrift {
+    0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.12; }
+    33%       { transform: translateY(-30px) translateX(20px) scale(1.1); opacity: 0.18; }
+    66%       { transform: translateY(20px) translateX(-15px) scale(0.95); opacity: 0.1; }
+}
+
+.apology-card {
+    text-align: center;
+    padding: 40px 36px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 28px;
+    border: 1px solid rgba(192, 104, 122, 0.18);
+    backdrop-filter: blur(16px);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    max-width: 640px;
+    z-index: 10;
+    animation: cardReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardReveal {
+    0%   { opacity: 0; transform: translateY(40px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.main-greeting {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 4rem;
+    color: var(--rose-pale);
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid var(--rose-light);
+    letter-spacing: 1px;
+    text-shadow: 0 0 40px rgba(192, 104, 122, 0.4);
+}
+
+.main-greeting.typed {
+    border-right: 2px solid transparent;
+    animation: blinkCursor 0.8s step-end infinite;
+}
+
+@keyframes blinkCursor {
+    from, to { border-color: transparent; }
+    50%       { border-color: var(--rose-light); }
+}
+
+.recipient-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 2.2rem;
+    color: var(--lavender-pale);
+    margin: 6px 0 24px;
+    letter-spacing: 1px;
+}
+
+/* --- Heart Display (Apology style: soft & tender) --- */
+.heart-display-container {
+    margin: 24px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.big-heart {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    animation: gentlePulse 2.8s ease-in-out infinite;
+}
+
+.big-heart::before,
+.big-heart::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 98px;
+    background: var(--rose);
+    border-radius: 60px 60px 0 0;
+    opacity: 0.9;
+}
+
+.big-heart::before {
+    left: 60px;
+    transform-origin: 0 100%;
+    transform: rotate(-45deg);
+}
+
+.big-heart::after {
+    left: 0;
+    transform-origin: 100% 100%;
+    transform: rotate(45deg);
+}
+
+.heart-inner-glow {
+    position: absolute;
+    width: 44px; height: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50% 50% 0 0;
+    top: 14px; left: 20px;
+    transform: rotate(-18deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    30%       { transform: scale(1.08); }
+    60%       { transform: scale(1.04); }
+}
+
+.heart-sparkle {
+    position: absolute;
+    color: var(--gold);
+    font-size: 1rem;
+    z-index: 3;
+    animation: sparkleFade 3s ease-in-out infinite;
+    pointer-events: none;
+}
+.s1 { top: -12px; left: 20px;  animation-delay: 0s; }
+.s2 { top: -14px; right: 16px; animation-delay: 0.7s; }
+.s3 { top: 16px;  left: -14px; animation-delay: 1.4s; }
+.s4 { top: 16px;  right: -14px;animation-delay: 2.1s; }
+
+@keyframes sparkleFade {
+    0%, 100% { opacity: 0.15; transform: scale(0.7); }
+    50%       { opacity: 0.9;  transform: scale(1.2); }
+}
+
+/* --- Final Wish Text --- */
+.final-wish {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 560px;
+    margin: 24px auto 0;
+    letter-spacing: 0.3px;
+}
+
+.signature {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2.2rem;
+    margin-top: 28px;
+    color: var(--rose-light);
+    display: block;
+    letter-spacing: 1px;
+}
+
+/* --- Floating petals in celebration --- */
+.petal-float {
+    position: absolute;
+    width: 8px;
+    height: 11px;
+    background: var(--rose);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    animation: petalFall linear forwards;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .welcome-title   { font-size: 2rem; }
+    .main-greeting   { font-size: 3rem; }
+    .recipient-name  { font-size: 1.8rem; }
+    .final-wish      { font-size: 1rem; }
+    .signature       { font-size: 1.8rem; }
+    .big-heart       { transform: scale(0.85); }
+    .letter          { width: 90%; padding: 28px 20px; }
+    .envelope        { transform: scale(0.85); }
+    .welcome-card    { padding: 36px 24px; }
+    .apology-card    { padding: 30px 20px; }
+}
+
+@media (max-width: 480px) {
+    .welcome-title   { font-size: 1.7rem; }
+    .main-greeting   { font-size: 2.5rem; }
+    .recipient-name  { font-size: 1.5rem; }
+    .final-wish      { font-size: 0.95rem; }
+    .big-heart       { transform: scale(0.75); }
+    .envelope        { transform: scale(0.72); }
+    .action-button   { font-size: 0.9rem; padding: 10px 24px; }
+}
